@@ -11,3 +11,7 @@ export function totalCents(cart) {
 export function formatPrice(cents) {
   return `$${(cents / 100).toFixed(2)}`;
 }
+
+export function hasFreeDelivery(cents) {
+  return cents >= 2500;
+}

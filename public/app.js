@@ -1,4 +1,4 @@
-import { MENU, totalCents, formatPrice } from '/cart.js';
+import { MENU, totalCents, formatPrice, hasFreeDelivery } from '/cart.js';
 
 const cart = [];
 const byTestId = (id) => document.querySelector(`[data-testid="${id}"]`);
@@ -6,6 +6,7 @@ const byTestId = (id) => document.querySelector(`[data-testid="${id}"]`);
 function render() {
   byTestId('cart-count').textContent = String(cart.length);
   byTestId('cart-total').textContent = formatPrice(totalCents(cart));
+  byTestId('delivery').textContent = hasFreeDelivery(totalCents(cart)) ? 'Delivery: free' : 'Delivery: $4.00';
 }
 
 for (const item of MENU) {

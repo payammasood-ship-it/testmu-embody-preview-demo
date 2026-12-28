@@ -20,3 +20,11 @@ test('two bags of Kenya AA cost $25.00', async ({ page }) => {
   await add.click();
   await expect(page.getByTestId('cart-total')).toHaveText('$25.00');
 });
+
+test('a $25.00 order gets free delivery', async ({ page }) => {
+  await page.goto('/');
+  const add = page.getByRole('button', { name: 'Add Kenya AA' });
+  await add.click();
+  await add.click();
+  await expect(page.getByTestId('delivery')).toHaveText('Delivery: free');
+});
