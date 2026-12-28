@@ -13,5 +13,5 @@ export function formatPrice(cents) {
 }
 
 export function hasFreeDelivery(cents) {
-  return cents > 2500;
+  return cents >= 2500;
 }
