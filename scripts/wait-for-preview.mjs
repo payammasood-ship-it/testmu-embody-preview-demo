@@ -1,23 +1,26 @@
 // Waits until the preview serves the commit checked out on this machine.
-import { execSync } from 'node:child_process';
+// Uses curl, so it also works on machines that reach the internet through a proxy.
+import { execFileSync } from 'node:child_process';
 
 const url = process.env.PREVIEW_URL;
 if (!url) throw new Error('Set PREVIEW_URL to the preview address');
-const head = execSync('git rev-parse HEAD', { encoding: 'utf8' }).trim();
+const head = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 const started = Date.now();
 let last = '';
 
 while (Date.now() - started < 180_000) {
   let now;
   try {
-    const res = await fetch(new URL('/version.json', url), { cache: 'no-store', signal: AbortSignal.timeout(10_000) });
-    now = res.ok ? `commit ${(await res.clone().json()).commit.slice(0, 7)}` : `HTTP ${res.status}`;
-    if (res.ok && (await res.json()).commit === head) {
+    const body = execFileSync('curl', ['-fsS', '--max-time', '10', new URL('/version.json', url).href],
+      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    const { commit } = JSON.parse(body);
+    if (commit === head) {
       console.log(`Preview ready: commit ${head.slice(0, 7)}`);
       process.exit(0);
     }
+    now = `commit ${commit.slice(0, 7)}`;
   } catch (error) {
-    now = error.message;
+    now = String(error.stderr || error.message).trim();
   }
   if (now !== last) console.log(`Waiting for commit ${head.slice(0, 7)}, preview shows: ${now}`);
   last = now;

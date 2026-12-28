@@ -1,10 +1,10 @@
 import { execSync } from 'node:child_process';
 import { test, expect } from '@playwright/test';
 
-test('the preview is this commit', async ({ request }) => {
+test('the preview is this commit', async ({ page }) => {
   const head = execSync('git rev-parse HEAD', { encoding: 'utf8' }).trim();
-  const build = await (await request.get('/version.json')).json();
-  expect(build.commit).toBe(head);
+  await page.goto('/');
+  await expect(page.getByTestId('build')).toContainText(`commit ${head.slice(0, 7)}`);
 });
 
 test('the store opens with an empty cart', async ({ page }) => {
