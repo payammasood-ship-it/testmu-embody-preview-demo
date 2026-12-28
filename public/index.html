@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brewly preview</title>
+  <style>
+    body { font-family: system-ui, sans-serif; font-size: 1.25rem; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #1d1d1f; }
+    #build { background: #101a3a; color: #fff; padding: .7rem 1rem; border-radius: 8px; font-family: ui-monospace, monospace; }
+    ul { padding: 0; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: .7rem 0; border-bottom: 1px solid #ddd; }
+    button { font: inherit; padding: .4rem .9rem; }
+  </style>
+</head>
+<body>
+  <p id="build" data-testid="build">Loading build details</p>
+  <h1>Brewly</h1>
+  <ul id="menu"></ul>
+  <p>Cart: <span data-testid="cart-count">0</span> items, total <strong data-testid="cart-total">$0.00</strong></p>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

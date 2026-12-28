@@ -1,0 +1,13 @@
+{
+  "name": "testmu-embody-preview-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "wait": "node scripts/wait-for-preview.mjs",
+    "test": "playwright test"
+  },
+  "devDependencies": { "@playwright/test": "1.66.1" },
+  "license": "MIT"
+}

@@ -1,0 +1,22 @@
+import { execSync } from 'node:child_process';
+import { test, expect } from '@playwright/test';
+
+test('the preview is this commit', async ({ request }) => {
+  const head = execSync('git rev-parse HEAD', { encoding: 'utf8' }).trim();
+  const build = await (await request.get('/version.json')).json();
+  expect(build.commit).toBe(head);
+});
+
+test('the store opens with an empty cart', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Brewly' })).toBeVisible();
+  await expect(page.getByTestId('cart-total')).toHaveText('$0.00');
+});
+
+test('two bags of Kenya AA cost $25.00', async ({ page }) => {
+  await page.goto('/');
+  const add = page.getByRole('button', { name: 'Add Kenya AA' });
+  await add.click();
+  await add.click();
+  await expect(page.getByTestId('cart-total')).toHaveText('$25.00');
+});
